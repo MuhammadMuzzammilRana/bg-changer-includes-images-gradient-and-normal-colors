@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>document</title>
+    <style>
+        #class{
+            border: 1px solid black;
+            height: 300px;
+            width: 300px;
+            text-align: center;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+        button{
+            background-color: aqua;
+            color: white;
+            font-family: sans-serif;
+            margin-top: 10px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="class"><h2 id="text">WHITE</h2></div>
+<button onclick="bg()">Switch Colors</button>
+
+<script>
+let box = document.getElementById('class')
+let text = document.getElementById('text')
+
+function bg() {
+    let boxArray = [
+        "red",
+        "linear-gradient(135deg, #667eea, #764ba2)",
+        "lime",
+        "white",
+        "limegreen",
+        "green",
+        "pink",
+        "coral",
+        "linear-gradient(135deg, #ff9966, #ff5e62)",
+        "chocolate",
+        "brown",
+        "purple",
+        "linear-gradient(135deg, #11998e, #38ef7d)",
+        "img/img1.jpg",
+        "orange",
+        "gold",
+        "yellow",
+        "gray",
+        "blue",
+        "crimson",
+        "cyan",
+        "img/image.png"
+    ];
+
+    let randomColor = Math.floor(Math.random() * boxArray.length);
+    let value = boxArray[randomColor];
+
+    text.innerText = "";
+
+    // 🖼 IMAGE
+    if (value.includes(".jpg") || value.includes(".png")) {
+        box.style.background = "";
+        box.style.backgroundImage = `url(${value})`;
+        text.innerText = "";
+        text.style.color = "white";
+    }
+
+    // 🌈 GRADIENT
+    else if (value.includes("linear-gradient")) {
+        box.style.backgroundImage = "";
+        box.style.background = value;
+        text.innerText = "GRADIENT";
+        text.style.color = "white";
+    }
+
+    // ⚪ WHITE
+    else if (value === "white") {
+        box.style.backgroundImage = "";
+        box.style.background = value;
+        text.innerText = value.toUpperCase();
+        text.style.color = "black";
+    }
+
+    // 🎨 NORMAL COLORS
+    else {
+        box.style.backgroundImage = "";
+        box.style.background = value;
+        text.innerText = value.toUpperCase();
+        text.style.color = "white";
+    }
+}
+</script>
+
+</body>
+</html>
